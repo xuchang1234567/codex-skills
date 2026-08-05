@@ -10,7 +10,7 @@
 
 # Bili Note
 
-Bili Note 是一个面向知识库的 B 站视频与图文笔记工具：完整归档字幕、图文正文、图片与评论，把 B 站内容整理成可学习、可检索、可追问的 Markdown 笔记。默认知识库路径为 `C:\Users\dxc\Desktop\知识库\B站笔记`，可用 `--archive-dir` 覆盖。
+Bili Note 是一个面向知识库的 B 站视频与图文笔记工具：完整归档字幕、图文正文、图片与评论，把 B 站内容整理成可学习、可检索、可追问的 Markdown 笔记。默认知识库路径为 `C:\Users\dxc\Desktop\知识库\B站笔记`，可用 `--archive-dir` 覆盖。临时提取材料默认写入 `%TEMP%\codex-bili-note`，不会写入 Codex 的 skill 安装目录。
 
 它的核心特点是：
 

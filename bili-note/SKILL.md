@@ -11,7 +11,7 @@ description: Extract Bilibili videos and opus/article posts into readable Markdo
 
 网页 AI 字幕当前只支持 Chrome + `web-access` 路线：让已登录的 B站页面自己请求字幕接口。不要把 Edge、Playwright 临时浏览器或原生 CDP 端口当成等价替代，除非脚本已经明确支持。
 
-Bili Note 默认知识库根目录绑定为 `C:\Users\dxc\Desktop\知识库\B站笔记`：主笔记放在根目录下，原始材料归档放在 `原始材料\<BVID或opus-id>`。显式提供 `--archive-dir` 时以显式路径为准；默认目录不存在时由归档流程创建。临时提取目录仍放在工作目录或 `tmp_bili_note_*` 下。
+Bili Note 默认知识库根目录绑定为 `C:\Users\dxc\Desktop\知识库\B站笔记`：主笔记放在根目录下，原始材料归档放在 `原始材料\<BVID或opus-id>`。显式提供 `--archive-dir` 时以显式路径为准；默认目录不存在时由归档流程创建。未指定 `--work-dir` 时，临时提取目录默认放在 `%TEMP%\codex-bili-note\tmp_bili_note_<id>`，绝不能放在 `$CODEX_HOME\skills` 内；一键入口会拒绝该位置的显式 `--work-dir`。
 
 Bili Note 与 DyNote 共享可复用本地资源。默认共享目录是 `%USERPROFILE%\.cache\rimagination-notes`，Qwen3-ASR 环境默认是 `%USERPROFILE%\.cache\rimagination-notes\qwen3-asr-venv`。如果任一 skill 已经安装过 Qwen3-ASR，另一个 skill 必须优先复用，不要重复安装。Hugging Face、Whisper 和 faster-whisper 缓存按本机通用缓存复用。
 
@@ -88,7 +88,6 @@ $py = "python"
 
 ```powershell
 & $py "$skill\scripts\run_bili_note.py" "https://www.bilibili.com/video/BVxxxx/" `
-  --work-dir ".\tmp_bili_extract" `
   --archive-dir "D:\knowledge\知识库\Rag技术\原始材料\BVxxxx_视频短标题" `
   --comments
 ```
@@ -97,7 +96,6 @@ $py = "python"
 
 ```powershell
 & $py "$skill\scripts\run_bili_note.py" "https://www.bilibili.com/opus/1194341967364882439" `
-  --work-dir ".\tmp_bili_opus" `
   --archive-dir "D:\knowledge\知识库\Rag技术\原始材料\O1194341967364882439_图文短标题" `
   --comments
 ```
@@ -124,14 +122,21 @@ $py = "python"
 
 ### 2. 抓元数据和分P目录
 
+直接调用底层脚本时，临时目录也必须位于 system temp，而不是 skill 目录：
+
 ```powershell
-& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out ".\tmp_bili_extract"
+$video_work = Join-Path $env:TEMP "codex-bili-note\BVxxxx"
+$opus_work = Join-Path $env:TEMP "codex-bili-note\O1194341967364882439"
+```
+
+```powershell
+& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out $video_work
 ```
 
 ### 3. 下载普通公开字幕
 
 ```powershell
-& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out ".\tmp_bili_extract" --parts all --download-subtitles
+& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out $video_work --parts all --download-subtitles
 ```
 
 ### 4. 下载网页 AI 字幕
@@ -148,7 +153,7 @@ curl.exe -s http://localhost:3456/targets
 3. 下载 AI 字幕：
 
 ```powershell
-& $py "$skill\scripts\fetch_browser_ai_subtitles.py" --target "CDP_TARGET_ID" --out ".\tmp_bili_extract"
+& $py "$skill\scripts\fetch_browser_ai_subtitles.py" --target "CDP_TARGET_ID" --out $video_work
 ```
 
 输出包括：
@@ -166,13 +171,13 @@ curl.exe -s http://localhost:3456/targets
 ### 5. 抓评论区
 
 ```powershell
-& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out ".\tmp_bili_extract" --comments
+& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out $video_work --comments
 ```
 
 图文评论用总入口或图文脚本：
 
 ```powershell
-& $py "$skill\scripts\extract_bilibili_opus.py" "https://www.bilibili.com/opus/1194341967364882439" --out ".\tmp_bili_opus" --comments
+& $py "$skill\scripts\extract_bilibili_opus.py" "https://www.bilibili.com/opus/1194341967364882439" --out $opus_work --comments
 ```
 
 抓取后检查 `comments.md` 和 `comments_raw.json`。写入最终笔记时，只保留与内容主题相关的评论、纠错、技术补充、实践经验和有价值问题。
@@ -182,7 +187,7 @@ curl.exe -s http://localhost:3456/targets
 只有在字幕和网页 AI 字幕都不可用时才用本地自动语音识别。长视频不要默认全量转写，除非用户明确要求。中文或未指定语言默认 `--asr-backend auto` 会优先共享 Qwen3-ASR；明确外语视频时用 Whisper 系后端。
 
 ```powershell
-& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out ".\tmp_bili_extract" --parts "1,10,38" --download-audio --transcribe --asr-backend auto --asr-model base
+& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out $video_work --parts "1,10,38" --download-audio --transcribe --asr-backend auto --asr-model base
 ```
 
 首次使用 Qwen3-ASR 前先安装共享环境：
@@ -195,7 +200,7 @@ curl.exe -s http://localhost:3456/targets
 中文视频可显式指定 Qwen3-ASR：
 
 ```powershell
-& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out ".\tmp_bili_extract" --parts "1,10,38" --download-audio --transcribe --asr-backend qwen3-asr
+& $py "$skill\scripts\extract_bilibili.py" "BVxxxx" --out $video_work --parts "1,10,38" --download-audio --transcribe --asr-backend qwen3-asr
 ```
 
 ### 7. 归档完整材料
@@ -203,7 +208,7 @@ curl.exe -s http://localhost:3456/targets
 把临时提取目录整理成长期材料包。这个步骤默认要做，方便后续根据总结继续提问和回查证据。
 
 ```powershell
-& $py "$skill\scripts\archive_bili_materials.py" --extract-dir ".\tmp_bili_extract" --archive-dir "D:\knowledge\知识库\Rag技术\原始材料\BVxxxx_视频短标题"
+& $py "$skill\scripts\archive_bili_materials.py" --extract-dir $video_work --archive-dir "D:\knowledge\知识库\Rag技术\原始材料\BVxxxx_视频短标题"
 ```
 
 长期材料包包含：

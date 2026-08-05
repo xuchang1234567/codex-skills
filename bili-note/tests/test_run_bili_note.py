@@ -39,3 +39,23 @@ def test_run_bili_note_detects_video_and_opus_sources():
     assert module.source_kind("https://www.bilibili.com/opus/1194341967364882439?from=search") == "opus"
     assert module.find_source_id("https://www.bilibili.com/opus/1194341967364882439?from=search") == "1194341967364882439"
     assert module.source_kind("1194341967364882439") == "opus"
+
+
+def test_default_work_dir_uses_system_temp_outside_skills_root():
+    module = load_module()
+
+    work_dir = module.default_work_dir("BV1abc")
+
+    assert work_dir == module.DEFAULT_WORK_ROOT / "tmp_bili_note_BV1abc"
+    assert not module.path_is_within(work_dir, module.SKILLS_ROOT)
+
+
+def test_work_dir_inside_skills_root_is_rejected():
+    module = load_module()
+
+    try:
+        module.validate_work_dir(module.SKILLS_ROOT / "tmp_bili_note_test")
+    except ValueError as exc:
+        assert "inside the Codex skills root" in str(exc)
+    else:
+        raise AssertionError("Expected a temporary directory under the skills root to be rejected")

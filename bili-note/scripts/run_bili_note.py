@@ -14,16 +14,20 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+SKILL_ROOT = SCRIPT_DIR.parent
+SKILLS_ROOT = SKILL_ROOT.parent
 EXTRACT_SCRIPT = SCRIPT_DIR / "extract_bilibili.py"
 EXTRACT_OPUS_SCRIPT = SCRIPT_DIR / "extract_bilibili_opus.py"
 BROWSER_AI_SCRIPT = SCRIPT_DIR / "fetch_browser_ai_subtitles.py"
 ARCHIVE_SCRIPT = SCRIPT_DIR / "archive_bili_materials.py"
 DEFAULT_KNOWLEDGE_ROOT = Path(r"C:\Users\dxc\Desktop\知识库\B站笔记")
+DEFAULT_WORK_ROOT = Path(tempfile.gettempdir()) / "codex-bili-note"
 
 
 def configure_stdout() -> None:
@@ -39,6 +43,27 @@ configure_stdout()
 def safe_slug(value: str, default: str = "video") -> str:
     value = re.sub(r"[^\w\u4e00-\u9fff.-]+", "_", value, flags=re.UNICODE).strip("_")
     return value[:90] or default
+
+
+def default_work_dir(source_id: str) -> Path:
+    return DEFAULT_WORK_ROOT / f"tmp_bili_note_{safe_slug(source_id)}"
+
+
+def path_is_within(path: Path, root: Path) -> bool:
+    try:
+        path.resolve().relative_to(root.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def validate_work_dir(work_dir: Path) -> Path:
+    if path_is_within(work_dir, SKILLS_ROOT):
+        raise ValueError(
+            f"Temporary work directory '{work_dir}' is inside the Codex skills root '{SKILLS_ROOT}'. "
+            f"Use '{DEFAULT_WORK_ROOT}' or another directory outside the skills root."
+        )
+    return work_dir
 
 
 def find_bvid(source: str) -> str:
@@ -225,7 +250,10 @@ def main() -> int:
     args = parser.parse_args()
 
     source_id = find_source_id(args.source)
-    work_dir = Path(args.work_dir) if args.work_dir else Path.cwd() / f"tmp_bili_note_{safe_slug(source_id)}"
+    try:
+        work_dir = validate_work_dir(Path(args.work_dir) if args.work_dir else default_work_dir(source_id))
+    except ValueError as exc:
+        parser.error(str(exc))
     archive_dir = (
         Path(args.archive_dir)
         if args.archive_dir
