@@ -117,7 +117,7 @@ GPU 训练要求模型和数据位于同一设备：先选择 cuda 或 cpu，再
 
 ## 证据脚注
 
-1. [视频元数据与课程简介](原始材料/BV1hE411t7RN_PyTorch深度学习快速入门教程/metadata/metadata.json)
+1. [视频元数据与课程简介](原始材料/BV1hE411t7RN_PyTorch深度学习快速入门教程/metadata/source.md)
 2. [完整分 P目录](原始材料/BV1hE411t7RN_PyTorch深度学习快速入门教程/metadata/source.md)
 
 ## 来源、覆盖与局限
