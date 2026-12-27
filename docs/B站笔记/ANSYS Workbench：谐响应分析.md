@@ -86,22 +86,22 @@
 
 ## 证据脚注
 
-1. [谐响应定义与目的](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000001-000051)
-2. [分析内容与流程](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000134-000335)
-3. [材料与接触](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000337-000648)
-4. [网格质量](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000652-000808)
-5. [固有频率与振型](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001001-001053)
-6. [有效质量](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001053-001326)
-7. [累计质量分数](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001326-001406)
-8. [谐响应参数](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001457-001639)
-9. [频率覆盖与步长](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001639-001842)
-10. [阻尼控制](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001457-001548)
-11. [峰值频率取值](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002522-002609)
-12. [变形频率响应](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001842-002059)
-13. [定向位移](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002104-002258)
-14. [总变形](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002258-002437)
-15. [等效应力](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002437-002609)
-16. [相位响应](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002610-002813)
+1. [谐响应定义与目的](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000001-000051-ansys-workbench七部曲之谐响应分析 "P01@00:00:01-00:00:51")
+2. [分析内容与流程](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000134-000211-ansys-workbench七部曲之谐响应分析 "P01@00:01:34-00:03:35")
+3. [材料与接触](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000337-000424-ansys-workbench七部曲之谐响应分析 "P01@00:03:37-00:06:48")
+4. [网格质量](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01000652-000808-ansys-workbench七部曲之谐响应分析 "P01@00:06:52-00:08:08")
+5. [固有频率与振型](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001001-001053-ansys-workbench七部曲之谐响应分析 "P01@00:10:01-00:10:53")
+6. [有效质量](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001053-001139-ansys-workbench七部曲之谐响应分析 "P01@00:10:53-00:13:26")
+7. [累计质量分数](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001326-001406-ansys-workbench七部曲之谐响应分析 "P01@00:13:26-00:14:06")
+8. [谐响应参数](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001457-001548-ansys-workbench七部曲之谐响应分析 "P01@00:14:57-00:16:39")
+9. [频率覆盖与步长](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001639-001738-ansys-workbench七部曲之谐响应分析 "P01@00:16:39-00:18:42")
+10. [阻尼控制](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001457-001548-ansys-workbench七部曲之谐响应分析 "P01@00:14:57-00:15:48")
+11. [峰值频率取值](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002522-002609-ansys-workbench七部曲之谐响应分析 "P01@00:25:22-00:26:09")
+12. [变形频率响应](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01001842-001919-ansys-workbench七部曲之谐响应分析 "P01@00:18:42-00:20:59")
+13. [定向位移](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002104-002202-ansys-workbench七部曲之谐响应分析 "P01@00:21:04-00:22:58")
+14. [总变形](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002258-002356-ansys-workbench七部曲之谐响应分析 "P01@00:22:58-00:24:37")
+15. [等效应力](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002437-002521-ansys-workbench七部曲之谐响应分析 "P01@00:24:37-00:26:09")
+16. [相位响应](原始材料/BV1JAjGzoESA_ANSYS_Workbench七部曲_谐响应分析/indexes/字幕证据索引.md#p01002610-002659-ansys-workbench七部曲之谐响应分析 "P01@00:26:10-00:28:13")
 
 ## 来源、覆盖与局限
 
